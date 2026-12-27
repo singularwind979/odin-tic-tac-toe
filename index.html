@@ -28,6 +28,54 @@
 </head>
 
 <body>
+  <header>
+    <h1>Tic Tac Toe</h1>
+  </header>
 
+  <main>
+    <section id="playground">
+      <h2>Playground</h2>
+      <div id="player-x">
+        <output id="player-x-role-output">Player X</output>
+        <div>
+          <label for="player-x-score">Score:</label>
+          <output id="player-x-score">0</output>
+        </div>
+      </div>
+      <div id="panel">
+        <p><sup>V</sup><sub>S</sub></p>
+        <div>
+          <label for="round-number">Round:</label>
+          <output id="round-number">0</output>
+        </div>
+        <div>
+          <label for="turn-player">Turn:</label>
+          <output id="turn-player">X</output>
+        </div>
+      </div>
+      <div id="player-o">
+        <output id="player-o-role-output">Player O</output>
+        <div>
+          <label for="player-o-score">Score:</label>
+          <output id="player-o-score">0</output>
+        </div>
+      </div>
+      <div id="board">
+        <div data-index="0"></div>
+        <div data-index="1"></div>
+        <div data-index="2"></div>
+        <div data-index="3"></div>
+        <div data-index="4"></div>
+        <div data-index="5"></div>
+        <div data-index="6"></div>
+        <div data-index="7"></div>
+        <div data-index="8"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <time datetime="2026">2026</time> Singularwind</p>
+  </footer>
 </body>
 </html>
