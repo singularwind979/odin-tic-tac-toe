@@ -1,15 +1,15 @@
 {
-  "name": "web-starter",
+  "name": "odin-tic-tac-toe",
   "version": "1.0.0",
   "private": true,
-  "description": "Minimal HTML, CSS and TypeScript web starter.",
-  "homepage": "https://github.com/singularwind979/web-starter#readme",
+  "description": "A Tic Tac Toe game built as my solution to The Odin Project's Tic Tac Toe project.",
+  "homepage": "https://github.com/singularwind979/odin-tic-tac-toe#readme",
   "bugs": {
-    "url": "https://github.com/singularwind979/web-starter/issues"
+    "url": "https://github.com/singularwind979/odin-tic-tac-toe/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/singularwind979/web-starter.git"
+    "url": "git+https://github.com/singularwind979/odin-tic-tac-toe.git"
   },
   "license": "ISC",
   "author": "singularwind",
