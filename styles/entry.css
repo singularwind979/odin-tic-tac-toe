@@ -1,0 +1,36 @@
+/* Entry — entry point of the stylesheets:
+  declares the layer order,
+  imports the framework layers,
+  offers an opt-in layout-debug outline */
+
+/* priority (low → high):
+  tokens < elements < assets < utilities */
+@layer tokens, elements, assets, utilities;
+
+/* tokens — the raw values, split by domain */
+@import url('tokens/boxes.css')    layer(tokens);
+@import url('tokens/typos.css')    layer(tokens);
+@import url('tokens/colors.css')   layer(tokens);
+@import url('tokens/fonts.css')    layer(tokens);
+@import url('tokens/icons.css')    layer(tokens);
+@import url('tokens/layouts.css')  layer(tokens);
+
+/* elements — defaults for bare elements, split by role */
+@import url('elements/base.css')         layer(elements);
+@import url('elements/content.css')      layer(elements);
+@import url('elements/interactive.css')  layer(elements);
+
+/* assets — resource classes, split by resource */
+@import url('assets/fonts.css') layer(assets);
+@import url('assets/icons.css') layer(assets);
+
+/* utilities — single-purpose classes, split by operation */
+@import url('utilities/colors.css')  layer(utilities);
+@import url('utilities/typos.css')   layer(utilities);
+@import url('utilities/boxes.css')   layer(utilities);
+@import url('utilities/layouts.css') layer(utilities);
+
+/* opt-in debug utility:
+  add `debug` to <body> to outline every element;
+  unlayered and !important on purpose, so it beats every other rule */
+body.debug, body.debug * { outline: 1px solid red !important; }
