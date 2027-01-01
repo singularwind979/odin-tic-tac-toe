@@ -71,11 +71,11 @@ The table below lists every stage, who leads it, the artifact it produces, and t
 | Phase | Track | Stage | Lead | Artifact | Gate |
 |---|---|---|---|---|---|
 | Specification | ui | 1. Structural bootstrap | Advisory AI + human | `emmets/<page>.emmet` (temporary, uncommitted) | Structure approved |
-| | core + wiring | 2. Runtime contract | Advisory AI + human | runtime contract (`src/index.js`: constants, state, DOM refs) | Contract approved |
+| | core + wiring | 2. Runtime contract | Advisory AI + human | runtime contract (`src/index.ts`: constants, state, DOM refs) | Contract approved |
 | Construction | ui | 3. Markup realization | Implementation agent | `index.html` structural layer (structural SSOT after markup approval) | Markup approved |
 | | ui | 4. Presentation pass | Implementation agent | utility-classed HTML | Visual result approved |
-| Behavior | core | 5. Core logic | Human | DOM-free hand-written core logic in `src/index.js` | Behavior approved |
-| | wiring | 5. Wiring logic | Human (agent may scaffold mechanical glue on explicit request) | DOM refs, event listeners, render/init wiring in `src/index.js` | Behavior approved |
+| Behavior | core | 5. Core logic | Human | DOM-free hand-written core logic in `src/index.ts` | Behavior approved |
+| | wiring | 5. Wiring logic | Human (agent may scaffold mechanical glue on explicit request) | DOM refs, event listeners, render/init wiring in `src/index.ts` | Behavior approved |
 | Integration | integration | 6. Commit decomposition | Implementation agent | commit plan → commits | Plan approved |
 
 No stage begins before the preceding applicable stage's gate is approved. Stage numbers and gates stay sequential. Tracks are logical groupings, not a mandate for parallel execution.
@@ -160,7 +160,7 @@ type → id → for → name → value → placeholder → autocomplete
 
 **Input:** the approved page structure (bootstrap Emmet or realized HTML) and the project brief.
 
-**Artifacts:** the default runtime contract in `src/index.js`, split into two contracts and namespaced as objects:
+**Artifacts:** the default runtime contract in `src/index.ts`, split into two contracts and namespaced as objects:
 
 - **core contract** — constants and state: fixed values, limits, durations, rule tables, and mutable domain/UI state.
 - **wiring contract** — keyed DOM references (`elems`).
@@ -171,7 +171,7 @@ type → id → for → name → value → placeholder → autocomplete
 - State and constants derive from behavior decisions, not from the markup.
 - Keep every namespace aligned with a page region or feature.
 - In app projects, the runtime contract must exist by default; namespaces may start empty.
-- Keep all project source in `src/index.js`; do not split it into additional source files yet (the `src/dom.js` helper is the exception).
+- Keep all project source in `src/index.ts`; do not split it into additional source files yet (the `src/dom.ts` helper is the exception).
 
 **Gate:** Contract approved.
 
@@ -232,7 +232,7 @@ type → id → for → name → value → placeholder → autocomplete
 
 **Input:** the runtime contract and the project brief.
 
-**Artifacts:** hand-written behavior code in `src/index.js`, organized by track:
+**Artifacts:** hand-written behavior code in `src/index.ts`, organized by track:
 
 - **core logic** (`core` track) — DOM-free code: rules, state transitions, calculations.
 - **wiring logic** (`wiring` track) — DOM references, event listeners, rendering, and initialization that connect ui hooks to core state.
@@ -348,7 +348,9 @@ Current projects:
 | `odin-signup-page` | page | sign-up form | Sign-up Form |
 | `odin-calculator` | app | calculator | Calculator |
 | `odin-etch-a-sketch` | app | Etch-a-Sketch | Etch-a-Sketch |
-| `odin-rps` | app | Rock Paper Scissors game | Rock Paper Scissors |
+| `odin-rock-paper-scissors` | app | Rock Paper Scissors game | Rock Paper Scissors |
+| `odin-library` | app | library | Library |
+| `odin-tic-tac-toe` | app | Tic Tac Toe game | Tic Tac Toe |
 
 ## Future gates
 
@@ -360,6 +362,4 @@ Not yet in force. When added, each becomes a check attached to its stage:
 
 ## Future work
 
-Deferred until after the current JavaScript-first study; not part of the workflow stages yet.
-
-- **TypeScript migration** — future stage; not in force yet. Convert the JavaScript source in `src/index.js` to typed TypeScript incrementally without changing behavior and keeping the typecheck clean; the advisory AI would propose the migration and the human would decide scope and order. The tooling is already present (`tsconfig.json` with `allowJs`, the `typescript` dev dependency, and the `build` / `watch` / `typecheck` scripts). If adopted, it would become a new stage between behavior (Stage 5) and commit decomposition.
+Nothing deferred yet.
